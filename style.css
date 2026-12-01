@@ -1,8 +1,17 @@
 /* =========================================================
    1. ตั้งค่าหน้าจอหลักและกรอบ iPhone
    ========================================================= */
-body {
+html, body {
   margin: 0;
+  padding: 0;
+  height: 100%;
+  overscroll-behavior: none;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+body {
   min-height: 100vh;
   display: flex;
   justify-content: center;
@@ -30,14 +39,14 @@ body {
 @media (max-width: 450px) {
   .iphone-screen {
     width: 100vw;
-    height: 100vh;
+    height: 100dvh;
     border: none;
     border-radius: 0;
   }
 }
 
 /* =========================================================
-   2. ตัวจัดการสลับหน้าจอ (ซ่อน/แสดงแต่ละหน้า)
+   2. ตัวจัดการสลับหน้าจอ (ซ่อน/แสดงแต่ละหน้า + คืน RAM ทันที)
    ========================================================= */
 .screen {
   width: 100%;
@@ -52,8 +61,10 @@ body {
   box-sizing: border-box;
 }
 
-.hidden {
+.hidden,
+.hidden * {
   display: none !important;
+  animation: none !important;
 }
 
 /* =========================================================
@@ -72,30 +83,31 @@ body {
 }
 
 .img-button {
-    background: transparent !important;
-    border: none !important;
-    padding: 0 !important;
-    position: relative;
-    z-index: 10;
-    cursor: pointer;
-    transition: transform 0.25s ease;
-    transform: translateY(-250px); /* ✨ ปรับเลขติดลบตรงนี้เพื่อดึงปุ่มขึ้น-ลงได้เลยค่ะ (ยิ่งติดลบเยอะยิ่งชิดขึ้นบน) */
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  position: relative;
+  z-index: 10;
+  cursor: pointer;
+  transition: transform 0.25s ease;
+  transform: translateY(-250px);
 }
 
 .img-button img {
-    width: 200px;
-    height: auto;
-    display: block;
-    margin: 0 auto;
+  width: 200px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
 }
 
 .img-button:hover {
-    transform: translateY(-250px) scale(1.08); /* เลขตรงนี้ต้องเท่ากับด้านบนนะคะ ปุ่มจะได้ไม่กระโดด! */
+  transform: translateY(-250px) scale(1.08);
 }
 
 .img-button:active {
-    transform: translateY(-250px) scale(0.95);
+  transform: translateY(-250px) scale(0.95);
 }
+
 .pianodeco,
 .pencildeco,
 .vinyldeco {
@@ -143,240 +155,217 @@ body {
 }
 
 /* =========================================================
-   4. หน้าคำถาม (สมดุลทุกข้อ + อนิเมชันเปลี่ยนข้อนุ่มสมูท)
+   4. หน้าคำถาม (ปรับจูนให้ iPhone Safari ลื่นไม่แครช 100%)
    ========================================================= */
 .quiz-bg {
-    background-image: url('pink-bg.png');
-    width: 100%;
-    height: 100%;
-    top: 0;
-    left: 0;
-    background-size: 100% 100%;
-    background-position: center;
-    background-repeat: no-repeat;
-    transition: background-image 0.4s ease-in-out;
+  background-image: url('pink-bg.png');
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+  /* ✨ เอา transition: background-image ออก เพื่อไม่ให้ iOS Safari แครชตอนกดเริ่มเกม! */
 
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start !important; /* ✨ เปลี่ยนเป็น flex-start ให้ทุกอย่างเริ่มเรียงจากด้านบนลงมาเหมือนเกมควิซ! */
-    align-items: center;
-    gap: 18px !important;                   /* ✨ ระยะห่างระหว่าง หลอดพลัง -> กล่องคำถาม -> คำตอบ -> ปุ่มล่าง (อยากให้ชิดอีกก็ลดเหลือ 12px หรือ 14px ได้เลยค่ะ!) */
-    padding: 74px 0 65px 0 !important;      /* เว้นบนพอดีใต้แถบสีน้ำตาลด้านบน */
-    box-sizing: border-box;
-    position: absolute;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start !important;
+  align-items: center;
+  gap: 18px !important;
+  padding: 74px 0 65px 0 !important;
+  box-sizing: border-box;
+  position: absolute;
 }
 
 .progress-wrapper {
-    position: relative !important;
-    top: auto !important;
-    left: auto !important;
-    transform: none !important;
-    width: 82%;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    z-index: 10;
-    margin-bottom: 18px !important; /* ✨ เพิ่มระยะห่างใต้หลอดพลังตรงนี้ค่ะ! (อยากให้ห่างอีกนิดก็ใส่ 22px หรือ 25px ได้เลย) */
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
+  transform: none !important;
+  width: 82%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 10;
+  margin-bottom: 18px !important;
 }
 
 .progress-track {
-    flex: 1;
-    height: 12px;
-    background-color: #ffffff;
-    border: 2.5px solid #4a2c2a;
-    border-radius: 20px;
-    overflow: hidden;
-    box-shadow: 0 2px 0 #4a2c2a;
+  flex: 1;
+  height: 12px;
+  background-color: #ffffff;
+  border: 2.5px solid #4a2c2a;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 2px 0 #4a2c2a;
 }
 
 .progress-fill {
-    width: 0%;
-    height: 100%;
-    background-color: #a8e6cf;
-    transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1); /* ✨ หลอดพลังวิ่งลื่นสมูท */
+  width: 0%;
+  height: 100%;
+  background-color: #a8e6cf;
+  transition: width 0.35s ease;
 }
 
 .progress-text {
-    font-weight: bold;
-    font-size: 13px;
-    color: #4a2c2a;
-    background-color: rgba(255, 255, 255, 0.75); /* ✨ ใส่พื้นขาวจางๆ ให้อ่านเปอร์เซ็นต์ชัดทุกสีพื้นหลัง */
-    padding: 2px 7px;
-    border-radius: 10px;
-    min-width: 34px;
-    text-align: center;
+  font-weight: bold;
+  font-size: 13px;
+  color: #4a2c2a;
+  background-color: rgba(255, 255, 255, 0.75);
+  padding: 2px 7px;
+  border-radius: 10px;
+  min-width: 34px;
+  text-align: center;
 }
 
-/* 2. กล่องคำถาม (ล็อคพื้นที่ความสูงขั้นต่ำไว้ ข้อที่ไม่มีรูปประกอบจะได้ไม่ร่วงลงมากองข้างล่าง!) */
-/* 2. กล่องคำถาม (ปรับให้ชิดลงมาใกล้ปุ่มคำตอบอีกนิด!) */
 .question-box {
-    width: 100%;
-    min-height: unset !important;
-    height: auto !important;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin: 0 !important;
+  width: 100%;
+  min-height: unset !important;
+  height: auto !important;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 !important;
 }
 
 .question-box img {
-    width: 400px;
-    max-width: 88%;
-    max-height: 230px;
-    object-fit: contain;
-    display: block;
+  width: 400px;
+  max-width: 88%;
+  max-height: 230px;
+  object-fit: contain;
+  display: block;
 }
 
-/* 3. กลุ่มปุ่มคำตอบ 5 ข้อ */
 .choices-box {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
-    z-index: 10;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  z-index: 10;
 }
 
 .choice-btn {
-    background: transparent !important;
-    border: none !important;
-    padding: 0 !important;
-    cursor: pointer;
-    transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s ease, opacity 0.2s ease;
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  cursor: pointer;
+  transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
 .choice-btn img {
-    width: 360px;
-    max-width: 87%;
-    height: auto;
-    display: block;
-    margin: 0 auto;
+  width: 360px;
+  max-width: 87%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
 }
 
 .choice-btn:hover {
-    transform: scale(1.03);
+  transform: scale(1.03);
 }
 
-/* ✨ ตอนกดเลือกช้อยส์ไหนแล้ว ช้อยส์นั้นจะเด้งเด่นขึ้น ส่วนช้อยส์อื่นจะจางลงนิดนึงให้ดูรู้ว่าเลือกอันไหน! */
 .choices-box.has-selection .choice-btn:not(.selected) {
-    opacity: 0.65;
+  opacity: 0.6;
 }
 
 .choice-btn.selected {
-    opacity: 1 !important;
-    transform: scale(1.045);
-    filter: drop-shadow(0 4px 8px rgba(74, 44, 42, 0.35));
+  opacity: 1 !important;
+  transform: scale(1.045);
+  /* ✨ เอา filter: drop-shadow ออก เพื่อไม่ให้ GPU ของ Safari บน iPhone แครช! */
 }
 
-/* 4. ปุ่มควบคุมด้านล่าง ("ขอแก้มะกี้" และ "ไปไปไป") */
 .nav-buttons {
-    width: 86%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 16px;
-    z-index: 10;
+  width: 86%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  z-index: 10;
 }
 
 .nav-img-btn {
-    background: transparent !important;
-    border: none !important;
-    outline: none !important;
-    box-shadow: none !important;
-    padding: 0 !important;
-    cursor: pointer;
-    transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease;
+  background: transparent !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  cursor: pointer;
+  transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
 .nav-img-btn img {
-    width: 140px !important;
-    max-width: 140px !important;
-    height: auto !important;
-    display: block;
+  width: 140px !important;
+  max-width: 140px !important;
+  height: auto !important;
+  display: block;
 }
 
 .nav-img-btn:hover:not(:disabled) {
-    transform: scale(1.06);
+  transform: scale(1.06);
 }
 
 .nav-img-btn:active:not(:disabled) {
-    transform: scale(0.94);
+  transform: scale(0.94);
 }
 
 .nav-img-btn:disabled {
-    opacity: 0.4;
-    cursor: not-allowed;
-    transform: none;
-}
-
-/* ✨ แอนิเมชันลอยนุ่มๆ ตอนเปลี่ยนคำถามแต่ละข้อ */
-@keyframes smoothFadeUp {
-    from {
-        opacity: 0;
-        transform: translateY(10px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.animate-question {
-    animation: smoothFadeUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
 }
 
 /* =========================================================
-   5. หน้าผลลัพธ์ (Result Screen - กางรูปผลลัพธ์เต็มจอ iPhone 100%!)
+   5. หน้าผลลัพธ์ (Result Screen)
    ========================================================= */
 .result-bg {
-    position: absolute !important;
-    top: 0 !important;
-    left: 0 !important;
-    width: 100% !important;
-    height: 100% !important;
-    margin: 0 !important;
-    padding: 0 !important; /* ✨ เอาขอบบีบออกให้หมดเกลี้ยง! */
-    overflow: hidden !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
 }
 
 .result-card-box {
-    position: absolute !important;
-    top: 0 !important;
-    left: 0 !important;
-    width: 100% !important;
-    height: 100% !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    z-index: 1;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  z-index: 1;
 }
 
 .result-card-box img {
-    width: 100% !important;       /* ✨ กางกว้างเต็มขอบซ้าย-ขวา 100% */
-    height: 100% !important;      /* ✨ ยืดสูงเต็มขอบบน-ล่าง 100% */
-    max-width: 100% !important;
-    max-height: 100% !important;
-    object-fit: cover !important; /* ✨ เต็มกรอบ iPhone พอดีเป๊ะ ไม่เหลือขอบแหว่ง! */
-    display: block;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: cover !important;
+  display: block;
 }
 
-/* ล็อคปุ่ม "เล่นอีกน้าจ๊า" ให้ลอยทับด้านล่างเหนือข้อความลิขสิทธิ์ */
 .result-buttons {
-    position: absolute !important;
-    bottom: 36px !important;
-    left: 0 !important;
-    width: 100% !important;
-    display: flex;
-    justify-content: center;
-    z-index: 15;
+  position: absolute !important;
+  bottom: 36px !important;
+  left: 0 !important;
+  width: 100% !important;
+  display: flex;
+  justify-content: center;
+  z-index: 15;
 }
 
 .result-buttons img {
-    width: 155px !important;
-    max-width: 155px !important;
-    height: auto !important;
-    display: block;
+  width: 155px !important;
+  max-width: 155px !important;
+  height: auto !important;
+  display: block;
 }
-
 
 /* =========================================================
    6. ข้อความลิขสิทธิ์ด้านล่างสุด
@@ -391,5 +380,4 @@ footer {
   color: #ffd9e5;
   z-index: 20;
   pointer-events: none;
-
 }
