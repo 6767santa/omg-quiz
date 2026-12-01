@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="th">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>OMG Quiz</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+
+    <body>
+        
+        <!-- กรอบจอ iPhone ต้องครอบคลุมทุกหน้าตั้งแต่ต้นจนจบค่ะ! -->
+        <div class="iphone-screen">
+            
+            <!-- ================= หน้าที่ 1: หน้าเริ่มเกม ================= -->
+            <div id="start-screen" class="screen">
+                <img src="pencil.png" alt="Pencil" class="pencildeco">
+                <img src="vinyl.png" alt="Vinyl" class="vinyldeco">
+                <img src="piano.png" alt="Piano" class="pianodeco">
+
+                <header>
+                    <img src="Artboard 1.png" alt="OMG Quiz Logo" class="logo">
+                </header>
+            
+                <main>
+                    <button id="startBtn" class="img-button">
+                        <img src="start btn.png" alt="Start Button">
+                    </button>
+                </main>
+            </div>
+
+            <!-- ================= หน้าที่ 2: หน้าคำถาม ================= -->
+            <div id="quiz-screen" class="screen quiz-bg hidden">
+
+                <!-- หลอดวัดความคืบหน้า 0% - 100% -->
+                <div class="progress-wrapper">
+                    <div class="progress-track">
+                        <div id="progressFill" class="progress-fill"></div>
+                    </div>
+                    <span id="progressText" class="progress-text">0%</span>
+                </div>
+
+                <!-- รูปภาพประกอบคำถามด้านบน (เช่น กระดาษ Contract) -->
+                <div class="illustration-box">
+                    <img id="illustImg" src="" alt="ภาพประกอบ">
+                </div>
+
+                <!-- รูปกล่องข้อความคำถามกรอบเส้นประ -->
+                <div class="question-box">
+                    <img id="questionImg" src="question1.png" alt="Question Image">
+                </div>
+
+                <!-- กล่องรับปุ่มตัวเลือกคำตอบทั้ง 5 ปุ่ม -->
+                <div id="choicesContainer" class="choices-box"></div>
+
+                <!-- ปุ่มย้อนกลับ & ปุ่มถัดไป -->
+                <div class="nav-buttons">
+                    <button id="prevBtn" class="nav-img-btn">
+                        <img src="btn/go-back.png" alt="Go Back Button">
+                    </button>
+                    <button id="nextBtn" class="nav-img-btn">
+                        <img src="btn/gogogo.png" alt="Next Button">
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- ================= หน้าที่ 3: หน้าผลลัพธ์ ================= -->
+            <div id="result-screen" class="screen result-bg hidden">
+              
+                <div class="result-card-box">
+                    <img id="resultImg" src="" alt="ผลลัพธ์ของคุณ">
+                </div>
+
+                <div class="result-buttons">
+                    <button id="restartBtn" class="nav-img-btn">
+                        <img id="restartBtnImg" src="btn-restart.png" alt="เล่นอีกรอบ">
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- ข้อความลิขสิทธิ์ด้านล่าง -->
+            <footer>
+                <p>&copy; 2026 kittysradio. All rights reserved.</p>
+            </footer>
+
+        </div> <!-- <--- ปิดกรอบ .iphone-screen ตรงนี้ทีเดียวตอนจบเลยค่ะ! -->
+
+        <script src="script.js"></script>
+    </body>
+</html>
