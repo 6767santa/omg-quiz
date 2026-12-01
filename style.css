@@ -1,4 +1,6 @@
-
+/* =========================================================
+   1. ตั้งค่าหน้าจอหลักและกรอบ iPhone
+   ========================================================= */
 html, body {
   margin: 0;
   padding: 0;
@@ -43,7 +45,9 @@ body {
   }
 }
 
-
+/* =========================================================
+   2. ตัวจัดการสลับหน้าจอ (ซ่อน/แสดงแต่ละหน้า + คืน RAM ทันที)
+   ========================================================= */
 .screen {
   width: 100%;
   height: 100%;
@@ -63,7 +67,9 @@ body {
   animation: none !important;
 }
 
-
+/* =========================================================
+   3. หน้าแรก (Start Screen) & ของตกแต่งเคลื่อนไหว
+   ========================================================= */
 .logo {
   width: 510px;
   max-width: 85%;
@@ -148,7 +154,9 @@ body {
   to { transform: rotate(360deg); }
 }
 
-
+/* =========================================================
+   4. หน้าคำถาม (ปรับจูนให้ iPhone Safari ลื่นไม่แครช 100%)
+   ========================================================= */
 .quiz-bg {
   background-image: url('pink-bg.png');
   width: 100%;
@@ -158,7 +166,8 @@ body {
   background-size: 100% 100%;
   background-position: center;
   background-repeat: no-repeat;
-  
+  /* ✨ เอา transition: background-image ออก เพื่อไม่ให้ iOS Safari แครชตอนกดเริ่มเกม! */
+
   display: flex;
   flex-direction: column;
   justify-content: flex-start !important;
@@ -264,7 +273,8 @@ body {
 .choice-btn.selected {
   opacity: 1 !important;
   transform: scale(1.045);
-  
+  /* ✨ เอา filter: drop-shadow ออก เพื่อไม่ให้ GPU ของ Safari บน iPhone แครช! */
+}
 
 .nav-buttons {
   width: 86%;
@@ -306,7 +316,9 @@ body {
   transform: none;
 }
 
-
+/* =========================================================
+   5. หน้าผลลัพธ์ (Result Screen)
+   ========================================================= */
 .result-bg {
   position: absolute !important;
   top: 0 !important;
@@ -355,7 +367,10 @@ body {
   display: block;
 }
 
-
+/* =========================================================
+   6. ข้อความลิขสิทธิ์ด้านล่างสุด
+   ========================================================= */
+footer {
   position: absolute;
   bottom: 12px;
   left: 0;
