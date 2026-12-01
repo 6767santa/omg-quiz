@@ -2,14 +2,14 @@
 <html lang="th">
     <head>
         <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
         <title>OMG Quiz</title>
         <link rel="stylesheet" href="style.css">
     </head>
 
     <body>
         
-        <!-- กรอบจอ iPhone ต้องครอบคลุมทุกหน้าตั้งแต่ต้นจนจบค่ะ! -->
+        <!-- กรอบจอ iPhone ครอบคลุมทุกหน้าตั้งแต่ต้นจนจบ -->
         <div class="iphone-screen">
             
             <!-- ================= หน้าที่ 1: หน้าเริ่มเกม ================= -->
@@ -23,7 +23,7 @@
                 </header>
             
                 <main>
-                    <button id="startBtn" class="img-button">
+                    <button type="button" id="startBtn" class="img-button">
                         <img src="start btn.png" alt="Start Button">
                     </button>
                 </main>
@@ -40,14 +40,9 @@
                     <span id="progressText" class="progress-text">0%</span>
                 </div>
 
-                <!-- รูปภาพประกอบคำถามด้านบน (เช่น กระดาษ Contract) -->
-                <div class="illustration-box">
-                    <img id="illustImg" src="" alt="ภาพประกอบ">
-                </div>
-
                 <!-- รูปกล่องข้อความคำถามกรอบเส้นประ -->
                 <div class="question-box">
-                    <img id="questionImg" src="question1.png" alt="Question Image">
+                    <img id="questionImg" src="question1/question1.png" alt="Question Image">
                 </div>
 
                 <!-- กล่องรับปุ่มตัวเลือกคำตอบทั้ง 5 ปุ่ม -->
@@ -55,10 +50,10 @@
 
                 <!-- ปุ่มย้อนกลับ & ปุ่มถัดไป -->
                 <div class="nav-buttons">
-                    <button id="prevBtn" class="nav-img-btn">
+                    <button type="button" id="prevBtn" class="nav-img-btn">
                         <img src="btn/go-back.png" alt="Go Back Button">
                     </button>
-                    <button id="nextBtn" class="nav-img-btn">
+                    <button type="button" id="nextBtn" class="nav-img-btn">
                         <img src="btn/gogogo.png" alt="Next Button">
                     </button>
                 </div>
@@ -73,7 +68,7 @@
                 </div>
 
                 <div class="result-buttons">
-                    <button id="restartBtn" class="nav-img-btn">
+                    <button type="button" id="restartBtn" class="nav-img-btn">
                         <img id="restartBtnImg" src="btn-restart.png" alt="เล่นอีกรอบ">
                     </button>
                 </div>
@@ -85,7 +80,7 @@
                 <p>&copy; 2026 kittysradio. All rights reserved.</p>
             </footer>
 
-        </div> <!-- <--- ปิดกรอบ .iphone-screen ตรงนี้ทีเดียวตอนจบเลยค่ะ! -->
+        </div>
 
         <script src="script.js"></script>
     </body>
