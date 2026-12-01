@@ -6,7 +6,7 @@ const resultImages = {
   blue: "300ppi/resultblue.png",
   cartoon: "300ppi/resultcartoon.png",
   chat: "300ppi/resultchat.png",
-  dee: "resultdee.png",
+  dee: "300ppi/resultdee.png",
   gumby: "300ppi/resultgumby.png",
   jul: "300ppi/resultjul.png",
   nop: "300ppi/resultnop.png",
@@ -15,33 +15,24 @@ const resultImages = {
 };
 
 const restartBtnImages = {
-  // สีฟ้า -> เรมี่, กัมบี้, ดี
   remy: "restartblue.png",
   gumby: "restartblue.png",
   dee: "restartblue.png",
-
-  // สีชมพู -> อัลมอนด์, ฉัตร, นพ
   almond: "restartpink.png",
   chat: "restartpink.png",
   nop: "restartpink.png",
-
-  // สีเหลือง -> จุล, แป้ง, บลู, การ์ตูน
   jul: "restartyellow.png",
+  pang: "restartyellow.png",
   blue: "restartyellow.png",
-  cartoon: "restartyellow.png",
-  pang: "restartyellow.png"
-
+  cartoon: "restartyellow.png"
 };
 
-// =========================================================
-// รายชื่อไฟล์พื้นหลังทั้ง 3 สีสำหรับสุ่มในหน้าคำถาม
-// =========================================================
 const quizBackgrounds = [
-  "pink-bg.png",    // สีที่ 1: สีชมพู
-  "blue-bg.png",    // สีที่ 2: (เปลี่ยนเป็นชื่อไฟล์สีที่ 2 ของคุณยายขาค่ะ)
-  "yellow-bg.png"   // สีที่ 3: (เปลี่ยนเป็นชื่อไฟล์สีที่ 3 ของคุณยายขาค่ะ)
+  "pink-bg.png",
+  "blue-bg.png",
+  "yellow-bg.png"
 ];
-let lastBgIndex = -1; // เอาไว้จำสีล่าสุด จะได้สุ่มไม่ซ้ำสีเดิมติดกันค่ะ
+let lastBgIndex = -1;
 
 // =========================================================
 // 2. ข้อมูลคำถามทั้ง 9 ข้อ + การแจกคะแนน
@@ -162,7 +153,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const restartBtn = document.getElementById("restartBtn");
   const restartBtnImg = document.getElementById("restartBtnImg");
 
-  // กดปุ่ม "ก็ไปดิค่ะ" -> สลับไปหน้าคำถาม
   if (startBtn) {
     startBtn.addEventListener("click", () => {
       startScreen.classList.add("hidden");
@@ -172,8 +162,6 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function loadQuestion() {
-    
-    // ✨ สุ่มพื้นหลัง 1 ใน 3 สี (แบบไม่ซ้ำกับสีของข้อก่อนหน้า!)
     if (quizScreen && quizBackgrounds.length > 0) {
       let randomIndex;
       do {
@@ -184,15 +172,12 @@ document.addEventListener("DOMContentLoaded", () => {
       quizScreen.style.backgroundImage = `url('${quizBackgrounds[randomIndex]}')`;
     }
 
-    // ... (โค้ดอัปเดตหลอดพลัง 0% - 100% และส่วนอื่นๆ ของเดิมอยู่ต่อจากตรงนี้เลยค่ะ) ...
     const currentData = quizData[currentQuestion];
 
-    // อัปเดตหลอดพลัง 0% - 100%
     const percent = Math.round(((currentQuestion + 1) / quizData.length) * 100);
     if (progressFill) progressFill.style.width = percent + "%";
     if (progressText) progressText.innerText = percent + "%";
 
-    // อัปเดตรูปภาพประกอบ
     if (illustImg) {
       if (currentData.illustImg) {
         illustImg.src = currentData.illustImg;
@@ -202,16 +187,21 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     }
 
-    // อัปเดตรูปกล่องคำถาม
     if (questionImg) {
       questionImg.src = currentData.questionImg;
     }
 
-    // สร้างปุ่มตัวเลือกทั้ง 5 ปุ่ม
     if (choicesContainer) {
       choicesContainer.innerHTML = "";
+      choicesContainer.classList.remove("has-selection");
+
+      if (userAnswers[currentQuestion] !== undefined) {
+        choicesContainer.classList.add("has-selection");
+      }
+
       currentData.choices.forEach((choice, index) => {
         const btn = document.createElement("button");
+        btn.type = "button";
         btn.classList.add("choice-btn");
 
         if (userAnswers[currentQuestion] === index) {
@@ -224,6 +214,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         btn.addEventListener("click", () => {
           userAnswers[currentQuestion] = index;
+          choicesContainer.classList.add("has-selection");
           document.querySelectorAll(".choice-btn").forEach(b => b.classList.remove("selected"));
           btn.classList.add("selected");
           if (nextBtn) nextBtn.disabled = false;
@@ -233,7 +224,6 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     }
 
-    // ซ่อนปุ่ม "ขอแก้มะกี้" ในข้อ 1
     if (prevBtn) {
       if (currentQuestion === 0) {
         prevBtn.classList.add("hidden");
@@ -247,7 +237,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // กดปุ่มย้อนกลับ ("ขอแก้มะกี้")
   if (prevBtn) {
     prevBtn.addEventListener("click", () => {
       if (currentQuestion > 0) {
@@ -257,7 +246,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // กดปุ่มถัดไป ("ไปกันต่อ")
   if (nextBtn) {
     nextBtn.addEventListener("click", () => {
       if (currentQuestion < quizData.length - 1) {
@@ -269,11 +257,10 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // คำนวณคะแนนทั้ง 10 คน
   function calculateAndShowResult() {
     const scores = {
       almond: 0, blue: 0, cartoon: 0, chat: 0, dee: 0,
-      gumby: 0, jun: 0, nop: 0, pang: 0, remy: 0
+      gumby: 0, jul: 0, nop: 0, pang: 0, remy: 0
     };
 
     userAnswers.forEach((choiceIndex, qIndex) => {
@@ -300,7 +287,6 @@ document.addEventListener("DOMContentLoaded", () => {
     resultScreen.classList.remove("hidden");
   }
 
-  // กดปุ่มเล่นอีกรอบ
   if (restartBtn) {
     restartBtn.addEventListener("click", () => {
       currentQuestion = 0;
